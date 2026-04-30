@@ -2,6 +2,7 @@
     "name": "uplucid/php-db-admin",
     "description": "Lightweight DB administration tool",
     "type": "project",
+    "license": "proprietary",
     "require": {
         "php": ">=8.4",
         "flightphp/core": "^3.0",
