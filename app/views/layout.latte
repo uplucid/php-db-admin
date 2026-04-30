@@ -68,6 +68,12 @@
                                 <span class="icon">»</span> SQL Editor
                             </a>
                         </li>
+                        <li>
+                            <a href="/db/{$currentDb|escapeUrl}/import"
+                               class="{if ($currentPage ?? null) === 'import'}active{/if}">
+                                <span class="icon">»</span> Import SQL
+                            </a>
+                        </li>
                     </ul>
                 </div>
             {/if}

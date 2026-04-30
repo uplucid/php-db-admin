@@ -12,6 +12,7 @@ Built on FlightPHP v3 + Latte, served by the PHP built-in server in an Alpine Do
 - **Tabbed detail view**: Browse (rows) / Structure (schema) / Search Builder (condition form → SQL)
 - **CRUD**: input form is auto-generated from column types
 - **CSV export**: UTF-8 with BOM (Excel-friendly)
+- **SQL dump import**: upload and execute `.sql` scripts, including transaction-wrapped dumps
 - **SQL editor**: CodeMirror syntax highlighting, Ctrl+Enter to run, confirm dialog for destructive queries, prefill via `?sql=`
 - **Search Builder**: pick column × operator (`=`, `LIKE`, `IS NULL`, …) → builds a SELECT and opens it in the SQL editor
 - **Binary-safe rendering**: BLOB / BYTEA / non-UTF-8 values are shown as `[type, N bytes]` so rows don't blow up
@@ -124,6 +125,11 @@ Keep the application code **outside** the web root and point the (sub)domain's d
 - DROP / TRUNCATE / DELETE shows a confirm dialog
 - SELECT results render as a table; other statements show the affected-row count
 
+### SQL dump import
+- Launch from the sidebar via `Import SQL`
+- Upload a `.sql` dump file and execute it as a single SQL script
+- Transaction-wrapped dumps such as `BEGIN; ... COMMIT;` are handled by the database engine
+
 ## Directory layout
 
 ```
@@ -183,6 +189,8 @@ php-db-admin/
 | GET  | `/db/{db}/table/{table}/export` | CSV download |
 | GET  | `/db/{db}/query` | SQL editor (prefill via `?sql=...`) |
 | POST | `/db/{db}/query/run` | Execute SQL (JSON API) |
+| GET  | `/db/{db}/import` | SQL dump import form |
+| POST | `/db/{db}/import` | Import SQL dump file |
 | POST | `/db/{db}/ai/generate` | AI SQL generation (JSON API) |
 | POST | `/db/{db}/ai/ask` | AI DB Q&A (JSON API) |
 

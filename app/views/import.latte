@@ -1,0 +1,44 @@
+{layout 'layout.latte'}
+
+{block title}Import SQL — {$currentDb}{/block}
+
+{block content}
+<div class="page-header">
+    <div>
+        <h1>Import SQL Dump</h1>
+        <div class="subtitle">{$currentDb}</div>
+    </div>
+</div>
+
+{if $error}
+    <div class="card">
+        <div class="alert alert-error" style="margin:0; font-family:monospace; white-space:pre-wrap;">{$error}</div>
+    </div>
+{/if}
+
+{if $result}
+    <div class="card">
+        <div class="alert alert-success" style="margin:0;">
+            Imported {$result['filename']} successfully ({$result['bytes']} bytes).
+        </div>
+    </div>
+{/if}
+
+<div class="card">
+    <form method="post" action="/db/{$currentDb|escapeUrl}/import" enctype="multipart/form-data">
+        <input type="hidden" name="csrf_token" value="{$csrfToken}">
+        <div class="form-group">
+            <label for="sqlFile">SQL dump file <span class="meta">upload max {$maxUploadSize}, post max {$postMaxSize}</span></label>
+            <input type="file" name="sql_file" id="sqlFile" accept=".sql,.txt,text/plain,application/sql" required>
+        </div>
+
+        <p style="color:#64748b; font-size:13px; margin-bottom:14px;">
+            The file is executed as one SQL script, so transaction-wrapped dumps such as <code>BEGIN;</code> ... <code>COMMIT;</code> are handled by the database engine.
+        </p>
+
+        <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Import SQL</button>
+        </div>
+    </form>
+</div>
+{/block}

@@ -4,6 +4,7 @@ use App\controllers\AuthController;
 use App\controllers\DatabaseController;
 use App\controllers\TableController;
 use App\controllers\QueryController;
+use App\controllers\ImportController;
 use App\controllers\AiController;
 use App\services\Csrf;
 
@@ -125,6 +126,15 @@ Flight::route('GET /db/@db/query', function (string $db) {
 
 Flight::route('POST /db/@db/query/run', function (string $db) {
     QueryController::run($db);
+});
+
+// SQL dump import
+Flight::route('GET /db/@db/import', function (string $db) {
+    ImportController::form($db);
+});
+
+Flight::route('POST /db/@db/import', function (string $db) {
+    ImportController::run($db);
 });
 
 // AI SQL generation

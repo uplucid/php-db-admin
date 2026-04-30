@@ -12,6 +12,7 @@ FlightPHP v3 + Latte + PHPビルトインサーバー + Alpine Dockerで動く�
 - **タブ切替**: Browse（レコード一覧）/ Structure（スキーマ）/ Search Builder（検索SQL組み立て）
 - **CRUD**: カラム型に応じた入力フォーム自動生成
 - **CSVエクスポート**: BOM付UTF-8（Excel対応）
+- **SQLダンプインポート**: `.sql` ファイルをアップロードして実行。トランザクションで囲われたダンプにも対応
 - **SQLエディタ**: CodeMirrorによるシンタックスハイライト / Ctrl+Enter実行 / 破壊的クエリ確認ダイアログ / 外部からの `?sql=` プリフィル対応
 - **Search Builder**: カラム×演算子（`=`, `LIKE`, `IS NULL` 等）で条件を組み、SELECT文を生成してSQLエディタへ遷移
 - **バイナリ保護**: BLOB/BYTEA/非UTF-8の値は `[type, N bytes]` として表示（行が崩れない）
@@ -124,6 +125,11 @@ docker run --rm -p 8080:8080 \
 - DROP / TRUNCATE / DELETE は確認ダイアログ表示
 - SELECT結果はテーブル表示、それ以外は影響行数表示
 
+### SQLダンプインポート
+- サイドバーの `Import SQL` から起動
+- `.sql` ダンプファイルをアップロードし、1つのSQLスクリプトとして実行
+- `BEGIN; ... COMMIT;` のようにトランザクションで囲われたダンプはDBエンジン側で処理されます
+
 ## ディレクトリ構成
 
 ```
@@ -183,6 +189,8 @@ php-db-admin/
 | GET  | `/db/{db}/table/{table}/export` | CSVダウンロード |
 | GET  | `/db/{db}/query` | SQLエディタ（`?sql=...` でプリフィル可能） |
 | POST | `/db/{db}/query/run` | SQL実行（JSON API） |
+| GET  | `/db/{db}/import` | SQLダンプインポート画面 |
+| POST | `/db/{db}/import` | SQLダンプファイルのインポート |
 | POST | `/db/{db}/ai/generate` | AI SQL生成（JSON API） |
 | POST | `/db/{db}/ai/ask` | AI DB質問応答（JSON API） |
 
