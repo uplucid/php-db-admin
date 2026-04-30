@@ -25,6 +25,9 @@ jobs:
       - name: Install production dependencies
         run: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
 
+      - name: Install archive tools
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends rsync zip
+
       - name: Resolve version
         id: ver
         run: |
@@ -38,13 +41,21 @@ jobs:
         run: |
           set -eux
           DIST="dist/php-db-admin-${{ steps.ver.outputs.version }}"
-          mkdir -p "$DIST"
-          cp -R app public vendor composer.json composer.lock README.md README_ja.md "$DIST/"
-          mkdir -p "$DIST/cache/latte"
-          touch "$DIST/cache/latte/.gitkeep"
-          # Rental-host: copy config.example.php → config.php after upload.
-          cp config.example.php "$DIST/config.example.php"
-          cp .env.example       "$DIST/.env.example"
+          APP_DIR="$DIST/php-db-admin"
+          PUBLIC_DIR="$DIST/public_html"
+
+          mkdir -p "$APP_DIR" "$PUBLIC_DIR"
+          rsync -a --no-owner --no-group public/ "$PUBLIC_DIR/"
+          rsync -a --no-owner --no-group app vendor composer.json composer.lock README.md README_ja.md "$APP_DIR/"
+
+          mkdir -p "$APP_DIR/cache/latte"
+          touch "$APP_DIR/cache/latte/.gitkeep"
+
+          # Rental-host: copy config.example.php to config.php after upload.
+          cp config.example.php "$APP_DIR/config.example.php"
+          cp .env.example "$APP_DIR/.env.example"
+
+          perl -0pi -e "s#define\\('APP_BASE', dirname\\(__DIR__\\)\\);#define('APP_BASE', dirname(__DIR__) . '/php-db-admin');#" "$PUBLIC_DIR/index.php"
 
       - name: Create zip
         id: zip
@@ -55,16 +66,34 @@ jobs:
           echo "path=dist/$ZIP" >> "$GITHUB_OUTPUT"
           echo "name=$ZIP" >> "$GITHUB_OUTPUT"
 
+      - name: Generate checksum
+        id: checksum
+        run: |
+          SHA256="$(sha256sum "${{ steps.zip.outputs.path }}" | awk '{print $1}')"
+          echo "$SHA256  ${{ steps.zip.outputs.name }}" > dist/SHA256SUMS
+          echo "sha256=$SHA256" >> "$GITHUB_OUTPUT"
+
       - name: Upload artifact (non-tag runs)
         if: github.ref_type != 'tag'
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.zip.outputs.name }}
-          path: ${{ steps.zip.outputs.path }}
+          path: |
+            ${{ steps.zip.outputs.path }}
+            dist/SHA256SUMS
 
       - name: Publish GitHub Release
         if: github.ref_type == 'tag'
         uses: softprops/action-gh-release@v2
         with:
-          files: ${{ steps.zip.outputs.path }}
+          files: |
+            ${{ steps.zip.outputs.path }}
+            dist/SHA256SUMS
           generate_release_notes: true
+          body: |
+            Shared-hosting distribution for ${{ github.ref_name }}.
+
+            - File: `${{ steps.zip.outputs.name }}`
+            - SHA-256: `${{ steps.checksum.outputs.sha256 }}`
+
+            Unzip so `public_html/` is your web root and `php-db-admin/` is its sibling.

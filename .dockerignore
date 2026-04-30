@@ -1,6 +1,10 @@
 vendor/
 cache/
 .git/
+.codex
+.env
+.env.*
+.github/
 *.md
 .dockerignore
 .claude
