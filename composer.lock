@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "flightphp/core",
-            "version": "v3.18.1",
+            "version": "v3.18.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/flightphp/core.git",
-                "reference": "b8dd23aaa828cb289fa3c84e75b2a3717cab50b0"
+                "reference": "6b47c10192a644dbe53932d25eb2d734ae1d3de3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/flightphp/core/zipball/b8dd23aaa828cb289fa3c84e75b2a3717cab50b0",
-                "reference": "b8dd23aaa828cb289fa3c84e75b2a3717cab50b0",
+                "url": "https://api.github.com/repos/flightphp/core/zipball/6b47c10192a644dbe53932d25eb2d734ae1d3de3",
+                "reference": "6b47c10192a644dbe53932d25eb2d734ae1d3de3",
                 "shasum": ""
             },
             "require": {
@@ -28,6 +28,8 @@
                 "mikecao/flight": "2.0.2"
             },
             "require-dev": {
+                "ext-fileinfo": "*",
+                "ext-mbstring": "*",
                 "ext-pdo_sqlite": "*",
                 "flightphp/container": "^1.3",
                 "flightphp/runway": "^1.2",
@@ -64,7 +66,7 @@
                 {
                     "name": "Franyer Sánchez",
                     "email": "franyeradriansanchez@gmail.com",
-                    "homepage": "https://faslatam.42web.io",
+                    "homepage": "https://github.com/fadrian06",
                     "role": "Maintainer"
                 },
                 {
@@ -74,25 +76,25 @@
                 }
             ],
             "description": "Flight is a fast, simple, extensible framework for PHP. Flight enables you to quickly and easily build RESTful web applications. This is the maintained fork of mikecao/flight",
-            "homepage": "http://flightphp.com",
+            "homepage": "https://docs.flightphp.com",
             "support": {
                 "issues": "https://github.com/flightphp/core/issues",
-                "source": "https://github.com/flightphp/core/tree/v3.18.1"
+                "source": "https://github.com/flightphp/core/tree/v3.18.3"
             },
-            "time": "2026-04-22T13:21:39+00:00"
+            "time": "2026-06-23T12:50:02+00:00"
         },
         {
             "name": "latte/latte",
-            "version": "v3.1.4",
+            "version": "v3.1.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nette/latte.git",
-                "reference": "14dea9fc32c0d1cf5e9a1bd59556ae8be023c2a6"
+                "reference": "8422eea5dd09c777e892d10f7d87dda42b117253"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nette/latte/zipball/14dea9fc32c0d1cf5e9a1bd59556ae8be023c2a6",
-                "reference": "14dea9fc32c0d1cf5e9a1bd59556ae8be023c2a6",
+                "url": "https://api.github.com/repos/nette/latte/zipball/8422eea5dd09c777e892d10f7d87dda42b117253",
+                "reference": "8422eea5dd09c777e892d10f7d87dda42b117253",
                 "shasum": ""
             },
             "require": {
@@ -168,9 +170,9 @@
             ],
             "support": {
                 "issues": "https://github.com/nette/latte/issues",
-                "source": "https://github.com/nette/latte/tree/v3.1.4"
+                "source": "https://github.com/nette/latte/tree/v3.1.5"
             },
-            "time": "2026-04-23T06:30:25+00:00"
+            "time": "2026-07-25T15:27:40+00:00"
         }
     ],
     "packages-dev": [],
